@@ -1,0 +1,61 @@
+============================================================
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Resources</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#f6f4ee;color:#2a2a2a;min-height:100vh;display:flex;flex-direction:column}
+header{background:#20315c;color:#fff;padding:18px 28px;display:flex;align-items:baseline;gap:14px}
+header h1{font-size:20px;font-weight:normal;letter-spacing:.5px}
+header span{font-size:12px;color:#9fb0d8}
+form{display:flex;gap:8px;padding:14px 28px;background:#eceadf;border-bottom:1px solid #d8d4c4}
+input{flex:1;padding:11px 14px;font-size:15px;border:1px solid #b9b4a1;border-radius:4px;background:#fff}
+button{padding:11px 22px;font-size:15px;background:#20315c;color:#fff;border:none;border-radius:4px;cursor:pointer}
+button:hover{background:#31477f}
+#frame{flex:1;width:100%;border:none;background:#fff}
+.landing{padding:52px 28px;text-align:center;color:#555}
+.landing h2{font-weight:normal;margin-bottom:8px;color:#2a2a2a}
+.landing p{font-size:14px;max-width:460px;margin:0 auto}
+.quick{margin-top:22px}
+.quick a{display:inline-block;margin:4px;padding:7px 14px;background:#fff;border:1px solid #c9c4b2;border-radius:4px;color:#20315c;text-decoration:none;font-size:14px}
+.quick a:hover{border-color:#20315c}
+</style></head>
+<body>
+<header><h1>Study Resources</h1><span>reference portal &middot; v2</span></header>
+<form id="nav">
+  <input id="url" placeholder="enter a website &mdash; e.g. wikipedia.org" autocomplete="off">
+  <button type="submit">Browse</button>
+</form>
+<div class="landing" id="land">
+  <h2>Reference browser</h2>
+  <p>Type any address above. Pages load in this frame with links, styling and images intact &mdash; no separate apps or downloads needed.</p>
+  <div class="quick">
+    <a href="#" data-q="wikipedia.org">Wikipedia</a>
+    <a href="#" data-q="archive.org">Internet Archive</a>
+    <a href="#" data-q="github.com">GitHub</a>
+    <a href="#" data-q="news.ycombinator.com">Hacker News</a>
+    <a href="#" data-q="stackoverflow.com">Stack Overflow</a>
+  </div>
+</div>
+<iframe id="frame" style="display:none"></iframe>
+<script>
+(function(){
+  var f=document.getElementById('frame'), land=document.getElementById('land');
+  function go(q){
+    if(!q)return;
+    land.style.display='none'; f.style.display='block';
+    f.src='/api/relay?u='+encodeURIComponent(/^https?:/i.test(q)?q:'https://'+q);
+  }
+  document.getElementById('nav').addEventListener('submit',function(e){
+    e.preventDefault(); go(document.getElementById('url').value.trim());
+  });
+  document.querySelectorAll('[data-q]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); document.getElementById('url').value=a.dataset.q; go(a.dataset.q);
+    });
+  });
+})();
+</script>
+</body></html>
